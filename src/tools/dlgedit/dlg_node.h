@@ -78,7 +78,7 @@ public:
      */
     DlgNode* next (query_type pos, int offset = 1);
     /**
-     * Get a node from this node's list of direct precedessors.
+     * Get a node from this node's list of direct predecessors.
      * @param pos Defines what to do with the iterator of that list.
      * @param offset Move the iterator by that offset.
      * @return The node found at the specified offset from the given
@@ -93,7 +93,7 @@ public:
      */
     //@{
     /**
-     * Add a node to the list of precedessors. The nodes are sorted by their
+     * Add a node to the list of predecessors. The nodes are sorted by their
      * position. The ones with the smallest y value come first; if nodes have
      * the same y value, then those with the smallest x value come first. 
      * @param node the DlgNode to add.
