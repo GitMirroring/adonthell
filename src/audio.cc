@@ -89,6 +89,13 @@ void audio::init (config *myconfig) {
       music_file[i] = "";
   }
   
+  // Check if we can playback music
+  if (!Mix_Init(MIX_INIT_OGG))
+  {
+      fprintf(stderr, "Unable to init Ogg Vorbis: %s\n", SDL_GetError());
+      fprintf(stderr, "Music will not be available.\n");
+  }
+
   // Try opening the audio device at our defaults
   i = Mix_OpenAudio(audio_rate, audio_format, audio_channels, buffer_size);
 
@@ -219,6 +226,7 @@ void audio::set_background_volume(int volume) {
     background_volume = volume;
 
   // Scales 0-100% to 0-128
+  // Mix_Volume(-1, int(background_volume * 1.28));
   Mix_VolumeMusic(int(background_volume * 1.28));
 }
 
