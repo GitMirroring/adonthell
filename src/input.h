@@ -123,6 +123,9 @@ public:
     static void clear_keys_queue();
     
 private:
+    static SDL_GameController *init_controller();
+    static SDL_Scancode map_controller_button(const SDL_GameControllerButton & button);
+
     static bool text_input;
 
     static u_int16 mouse_posx, mouse_posy;
@@ -131,6 +134,7 @@ private:
     static s_int32 keystatelength;
 #ifndef SWIG
     static bool mouse_button[3];
+    static SDL_GameController *controller;
 #endif
     static std::queue<std::string> input_queue;
 };
