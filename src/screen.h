@@ -227,6 +227,9 @@ private:
 
     /// clipping rectangle for letterbox mode
     static SDL_Rect clip_rect_;
+
+    /// the mode to use for true fullscreen
+    static SDL_DisplayMode fullscreen_mode;
 };
 
 
