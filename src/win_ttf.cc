@@ -51,7 +51,8 @@ win_ttf::win_ttf (const char *color, const string & file) : win_font ()
             Color.r = 255; Color.g = 255; Color.b = 255;
             break;
     }
-        
+    
+    Color.a = SDL_ALPHA_OPAQUE;
     refcount++;
     
     if (load (file))
