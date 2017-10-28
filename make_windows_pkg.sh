@@ -123,6 +123,15 @@ function copyLibs
 # -- copy shared libraries used by application
 copyLibs "$bindir/$APP"
 
+# -- copy libvorbis and dependencies
+libvorbis=`find $MINGW_PREFIX/bin/ -name libvorbisfile-*.dll -exec basename {} \;`
+if test "x$libvorbis" != "x" ; then
+  cp "$MINGW_PREFIX/bin/$libvorbis" "$bindir"
+  copyLibs "$bindir/$libvorbis"
+else
+  echo "*** Cannot find libvorbis. Background music will not work ..."
+fi
+
 function removeDbgSyms
 {
     local relpath="@executable_path/../Frameworks"
