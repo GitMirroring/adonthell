@@ -1,3 +1,8 @@
+version 0.3.7
+- Added basic gamecontroller support
+- Set fullscreen resolution to highest available multiple of 320x240
+- Support Haiku OS
+
 version 0.3.6
 - Letterbox fullscreen mode that preserves 4:3 aspect ratio
 - Save configuration and game states to standard locations

@@ -151,24 +151,24 @@ The package names might differ slightly on your distribution, but
 the following list should help you to find all required packages:
 
 For SDL you will need
-	libsdl2-2.0-0
-	libsdl2-dev
-	libsdl2-mixer-2.0-0
+    libsdl2-2.0-0
+    libsdl2-dev
+    libsdl2-mixer-2.0-0
     libsdl2-mixer-dev
     libsdl2-ttf-2.0-0
     libsdl2-ttf-dev 
 
 for python
-	python3.5
+    python3.5
     libpython3.5
     libpython3.5-dev
 
 for freetype
-	libfreetype6
+    libfreetype6
     libfreetype6-dev
     
 and for Ogg Vorbis
-	libogg0
+    libogg0
     libogg-dev
     libvorbis0a
     libvorbis-dev
@@ -231,7 +231,7 @@ installed and configured in your system.
 
 Now that the required libraries are built and installed on your
 system, you need to build the Adonthell program itself. The
-latest version of Adonthell is 0.3.6. You can download it from the
+latest version of Adonthell is 0.3.7. You can download it from the
 Adonthell website: http://adonthell.nongnu.org/download/.
 
 
@@ -258,7 +258,7 @@ directory and typing:
 
 A successful configure will produce an output like this:
 
-	Adonthell v0.3.6
+	Adonthell v0.3.7
 
 	SDL ....................... : 2.0.4
 	Python .................... : 3.5.1+

@@ -3,7 +3,7 @@ dnl Process this file with autoconf to produce a configure script.
 dnl **************************************************************
 
 AC_PREREQ(2.59)
-AC_INIT([Adonthell], [0.3.6], [adonthell-general@nongnu.org], [adonthell], [http://adonthell.nongnu.org])
+AC_INIT([Adonthell], [0.3.7], [adonthell-general@nongnu.org], [adonthell], [http://adonthell.nongnu.org])
 AC_CONFIG_SRCDIR([README])
 AC_CONFIG_AUX_DIR(.)
 

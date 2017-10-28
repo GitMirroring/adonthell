@@ -321,7 +321,7 @@ u_int8 screen::get_scale_for_display(u_int8 screen, u_int16 nl, u_int16 nh)
 			{
 				if (SDL_GetDisplayMode(screen, i, &mode) > -1)
 				{
-					if (mode.w % 320 == 0 && mode.h % 240 == 0)
+					if (mode.w % nl == 0 && mode.h % nh == 0)
 					{
 						bounds.w = mode.w;
 						bounds.h = mode.h;
@@ -329,6 +329,7 @@ u_int8 screen::get_scale_for_display(u_int8 screen, u_int16 nl, u_int16 nh)
 					}
 				}
 			}
+			break;
 		}
 	}
 
@@ -342,12 +343,13 @@ void screen::update_scale()
 {
 	int w, h;
 
-	SDL_GetRendererOutputSize(Renderer, &w, &h);
+	if (SDL_GetRendererOutputSize(Renderer, &w, &h) == 0)
+	{
+		int scale_x = w / length();
+		int scale_y = h / height();
 
-	int scale_x = w / length();
-	int scale_y = h / height();
-
-	scale_ = scale_x > scale_y ? scale_y : scale_x;
+		scale_ = scale_x > scale_y ? scale_y : scale_x;
+	}
 
 	if (mode_ == 1)
 	{
