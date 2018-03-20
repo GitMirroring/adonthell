@@ -74,11 +74,16 @@ cat > $bundle/Contents/Info.plist <<EOF
         <key>CFBundlePackageType</key>
         <string>APPL</string>
         <key>CFBundleShortVersionString</key>
-        <string>0.3.6</string>
+        <string>0.3.7</string>
         <key>CFBundleSignature</key>
         <string>????</string>
         <key>CFBundleVersion</key>
-        <string>0.3.6</string>
+        <string>0.3.7</string>
+	<key>LSEnvironment</key>
+	<dict>
+		<key>PYTHONDONTWRITEBYTECODE</key>
+		<string>1</string>
+	</dict>
         <key>NSMainNibFile</key>
         <string>MainMenu</string>
         <key>NSPrincipalClass</key>
@@ -86,7 +91,7 @@ cat > $bundle/Contents/Info.plist <<EOF
         <key>NSSupportsSuddenTermination</key>
         <string>YES</string>
         <key>NSHumanReadableCopyright</key>
-        <string>Copyright ©2016, Adonthell Team</string>
+        <string>Copyright ©2017, Adonthell Team</string>
         <key>NSHighResolutionCapable</key>
         <string>YES</string>
 </dict>
@@ -104,8 +109,8 @@ fi
 cd build
 echo "Configuring $appname. This may take a while ..."
 
-# -- Python distutils used in confgure script are picky about the deployment target; make sure they are happy
-MACOSX_DEPLOYMENT_TARGET=$osversion ../configure $configure_args > /dev/null
+# -- Python distutils used in configure script are picky about the deployment target; make sure they are happy
+LDFLAGS="-sectcreate __TEXT __info_plist $prefix/Info.plist" MACOSX_DEPLOYMENT_TARGET=$osversion ../configure $configure_args > /dev/null
 if [ $? -ne 0 ]; then
    exit 1
 fi
