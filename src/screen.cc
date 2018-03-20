@@ -333,8 +333,8 @@ u_int8 screen::get_scale_for_display(u_int8 screen, u_int16 nl, u_int16 nh)
 		}
 	}
 
-	int scale_x = (bounds.w - bounds.x) / nl;
-	int scale_y = (bounds.h - bounds.y) / nh;
+	int scale_x = bounds.w / nl;
+	int scale_y = bounds.h / nh;
 
 	return scale_x > scale_y ? scale_y : scale_x;
 }
