@@ -213,7 +213,7 @@ int main(int argc, char * argv[])
     {
     	std::cout << "Initializing Python module failed" << std::endl;
         SDL_Quit ();
-    	return false;
+    	return 1;
     }
 
     // init the game data
