@@ -30,6 +30,7 @@
 #define STR_HASH_H
 
 #ifdef __clang__
+#include <AvailabilityMacros.h>
 #if MAC_OS_X_VERSION_MIN_REQUIRED > 1060
 #include <unordered_map>
 #include <unordered_set>
