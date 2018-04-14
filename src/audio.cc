@@ -226,7 +226,7 @@ void audio::set_background_volume(int volume) {
     background_volume = volume;
 
   // Scales 0-100% to 0-128
-  // Mix_Volume(-1, int(background_volume * 1.28));
+  Mix_Volume(-1, int(background_volume * 1.28));
   Mix_VolumeMusic(int(background_volume * 1.28));
 }
 
