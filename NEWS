@@ -1,6 +1,8 @@
 version 0.3.7
 - Added basic gamecontroller support
 - Set fullscreen resolution to highest available multiple of 320x240
+- Fix crash with certain multi-monitor setups
+- Adjust sfx volume together with background music
 - Support Haiku OS
 
 version 0.3.6
