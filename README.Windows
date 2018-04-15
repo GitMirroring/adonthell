@@ -17,9 +17,9 @@ MSys2 is also required. So start by downloading the latest version from:
 
 For detailed installation instructions please refer to:
 
-  https://sourceforge.net/p/msys2/wiki/MSYS2%20installation/
+  https://github.com/msys2/msys2/wiki/MSYS2-installation
 
-As an alternative, https://msys2.github.io/ also links to the download and
+As an alternative, http://www.msys2.org/ also links to the download and
 runs you through the installation with a number of screenshots.
 
 Using the 64 bit version of MSys2 is recommended as it can create both 32bit
