@@ -29,26 +29,16 @@
 #ifndef STR_HASH_H
 #define STR_HASH_H
 
-#ifdef __clang__
-#include <AvailabilityMacros.h>
-#if MAC_OS_X_VERSION_MIN_REQUIRED > 1060
+#include "config.h"
+
+#ifdef HAVE_UNORDERED_MAP
 #include <unordered_map>
 #include <unordered_set>
 
 #define hash_map unordered_map
 #define hash_set unordered_set
-#else
-#include <tr1/unordered_map>
-#include <tr1/unordered_set>
 
-#define hash_map tr1::unordered_map
-#define hash_set tr1::unordered_set
-#endif
-
-#else
-
-// gcc >= 4.4
-#if __GNUC__ > 4 || __GNUC__ == 4 && __GNUC_MINOR__ >= 4
+#elif HAVE_TR1_UNORDERED_MAP
 #include <tr1/unordered_map>
 #include <tr1/unordered_set>
 
@@ -56,6 +46,7 @@
 #define hash_set tr1::unordered_set
 
 #else
+
 // gcc < 4.4
 #if __GNUG__ > 2
 #include <ext/hash_map>
@@ -87,7 +78,6 @@ namespace std
 #if __GNUG__ > 2
 namespace std { using namespace __gnu_cxx; }
 #endif
-#endif
-#endif // CLANG
 
+#endif
 #endif // STR_HASH_H

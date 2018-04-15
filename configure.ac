@@ -183,6 +183,7 @@ AC_CHECK_LIB([SDL2_ttf],
 AC_CHECK_FUNCS([TTF_GetFontKerningSizeGlyphs])
 
 dnl on a mingw build, we do not want SDL to redefine 'main'
+
 case "$target" in
   *-*-cygwin* | *-*-mingw32 | *-*-mingw64 )
      SDL_CFLAGS=`echo $SDL_CFLAGS | sed 's/-Dmain=SDL_main//'`
@@ -195,6 +196,7 @@ dnl Check for Python
 dnl ****************
 
 dnl Find Python executable
+
 if test "x$with_python" != "xno"; then
     AC_PATH_PROG([PYTHON], [$with_python], no)
 else
@@ -484,6 +486,11 @@ fi
 if test x$OGG_VORBIS = xyes; then
    AC_CHECK_HEADER([vorbis/vorbisfile.h]) 
 fi 
+
+AC_LANG_PUSH([C++])
+AC_CHECK_HEADERS(tr1/unordered_map)
+AC_CHECK_HEADERS(unordered_map)
+AC_LANG_POP([C++])
 
 AM_CONDITIONAL(HAVE_OGG_VORBIS, test x$OGG_VORBIS = xyes)
 
