@@ -49,8 +49,8 @@ cd build
 # -- create resource file
 cat > adonthell.rc << EOF
 1 VERSIONINFO
-FILEVERSION     0,3,7,0
-PRODUCTVERSION  0,3,7,0
+FILEVERSION     0.3.8,0
+PRODUCTVERSION  0.3.8,0
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
@@ -58,12 +58,12 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "The Adonthell Team"
       VALUE "FileDescription", "Adonthell RPG Engine"
-      VALUE "FileVersion", "0.3.7"
+      VALUE "FileVersion", "0.3.8"
       VALUE "InternalName", "adonthell"
-      VALUE "LegalCopyright", "© 2017 The Adonthell Team"
+      VALUE "LegalCopyright", "© 2018 The Adonthell Team"
       VALUE "OriginalFilename", "adonthell-0.3.exe"
       VALUE "ProductName", "Adonthell"
-      VALUE "ProductVersion", "0.3.7"
+      VALUE "ProductVersion", "0.3.8"
     END
   END
 

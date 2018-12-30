@@ -74,11 +74,11 @@ cat > $bundle/Contents/Info.plist <<EOF
         <key>CFBundlePackageType</key>
         <string>APPL</string>
         <key>CFBundleShortVersionString</key>
-        <string>0.3.7</string>
+        <string>0.3.8</string>
         <key>CFBundleSignature</key>
         <string>????</string>
         <key>CFBundleVersion</key>
-        <string>0.3.7</string>
+        <string>0.3.8</string>
 	<key>LSEnvironment</key>
 	<dict>
 		<key>PYTHONDONTWRITEBYTECODE</key>
@@ -91,7 +91,7 @@ cat > $bundle/Contents/Info.plist <<EOF
         <key>NSSupportsSuddenTermination</key>
         <string>YES</string>
         <key>NSHumanReadableCopyright</key>
-        <string>Copyright ©2017, Adonthell Team</string>
+        <string>Copyright ©2018, Adonthell Team</string>
         <key>NSHighResolutionCapable</key>
         <string>YES</string>
 </dict>

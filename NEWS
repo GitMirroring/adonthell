@@ -1,3 +1,6 @@
+version 0.3.8
+- Force render batching with SDL 2.0.9 or newer
+
 version 0.3.7
 - Added basic gamecontroller support
 - Set fullscreen resolution to highest available multiple of 320x240

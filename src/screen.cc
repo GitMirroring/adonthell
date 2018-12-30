@@ -32,6 +32,7 @@
 #include "game.h"
 #include <iostream>
 #include <sstream> 
+#include <algorithm>
 
 using namespace std; 
 
@@ -71,6 +72,10 @@ bool screen::init (u_int16 nl, u_int16 nh, u_int8 depth, const config & myconfig
 #if defined(SDL_VIDEO_DRIVER_X11) || defined(SDL_VIDEO_DRIVER_WAYLAND)
 	static std::string wm_class = "SDL_VIDEO_X11_WMCLASS=" + myconfig.game_name;
 	putenv ((char *) wm_class.c_str ());
+#endif
+
+#if defined(SDL_HINT_RENDER_BATCHING)
+    SDL_SetHint (SDL_HINT_RENDER_BATCHING, "1");
 #endif
 
     if (SDL_Init (SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) < 0)
@@ -336,7 +341,7 @@ u_int8 screen::get_scale_for_display(u_int8 screen, u_int16 nl, u_int16 nh)
 	int scale_x = bounds.w / nl;
 	int scale_y = bounds.h / nh;
 
-	return scale_x > scale_y ? scale_y : scale_x;
+	return std::max(1, scale_x > scale_y ? scale_y : scale_x);
 }
 
 void screen::update_scale()
