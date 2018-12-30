@@ -49,8 +49,8 @@ cd build
 # -- create resource file
 cat > adonthell.rc << EOF
 1 VERSIONINFO
-FILEVERSION     0.3.8,0
-PRODUCTVERSION  0.3.8,0
+FILEVERSION     0,3,8,0
+PRODUCTVERSION  0,3,8,0
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
