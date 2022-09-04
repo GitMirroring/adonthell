@@ -164,7 +164,7 @@ void data_screen::init ()
     // If we're saving the game, add "Empty Slot"
     if (mode == SAVE_SCREEN)
     {
-        sprintf (gametime, "Day %i - %02i:%02i", gamedate::day (), 
+        snprintf (gametime, sizeof(gametime), "Day %hi - %02hi:%02hi", gamedate::day (), 
             gamedate::hour (), gamedate::minute ());
         
         shot = new win_image ();
