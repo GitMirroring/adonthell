@@ -34,8 +34,6 @@
 
 #include <locale.h>
 #include "Python.h"
-#include "compile.h"
-#include "eval.h"
 #if PY_MAJOR_VERSION <= 3 && PY_MINOR_VERSION < 10
 #include "node.h"
 #endif
